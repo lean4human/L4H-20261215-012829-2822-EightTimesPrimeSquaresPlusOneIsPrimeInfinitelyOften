@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-012829-2822-EightTimesPrimeSquaresPlusOneIsPrimeInfinitelyOften",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2a801f7f50d61670852e3e3f792ad9d4deb1535717229f3775bc382eb94fb2e0",
+      "source": {
+        "revision": "d74b504ae1be0b470680fa112fe7fcbeb963354b",
+        "path": "README.md",
+        "sha256": "9544766a4b5f1f3d4a91fd0b5e3ebbf65867437208e6cdaffe95ca4bada3fb6c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 28, second paragraph, the sentence beginning “No doubt there are infinitely many primes”.",
+        "prior_credit": "Paul Erdős posed the plus-one conjecture in the printed text. Reduction modulo three gives the unique prime input three, as checked in the accompanying evidence."
+      },
+      "reading": {
+        "en": {
+          "statement": "Are there infinitely many primes $p$ for which $8p^2+1$ is prime?",
+          "title": "Erdős’s conjecture on prime values of eight times a prime square plus one",
+          "value": "The original infinitude claim isolates a prime-value condition with a complete congruence obstruction."
+        },
+        "zh": {
+          "statement": "是否有无穷多个素数 $p$，使得 $8p^2+1$ 也是素数？",
+          "title": "埃尔德什关于八倍素数平方加一仍为素数的猜想",
+          "value": "保留原刊的无穷性命题，可精确验证同余条件如何把素数输入限制到唯一例外。"
+        }
+      }
+    }
+  }
 }
