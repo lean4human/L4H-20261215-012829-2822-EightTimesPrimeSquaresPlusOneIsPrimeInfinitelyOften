@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=2 给出 33 而被排除。对于 p≠3，p² 模三余一且 8p²+1 是至少为 33 的三的倍数。",
+      "clause": "en-statement",
+      "conclusion": "冻结命题断言这些输入构成无穷集合。证明命题或证明它的否定就能分别给出该英文是非问的肯定或否定答案。",
+      "definitions": "第 4 行的集合谓词使用 Nat.Prime，算式为 8 * p ^ 2 + 1，平方作用于 p，最外层运算是加一。",
+      "dependencies": "数学解释用自然数素性、自然数运算与集合无穷性，均从冻结文件的 Mathlib 导入取得。审查依据为固定目标源码。",
+      "hypotheses": "英文问句要求输入 p 是素数，函数值也必须是素数。Lean 用合取表达两个条件，适用于所有正素数。",
+      "nonvacuity": "p=3 时函数值 73 为素数。试除 2、3、5、7 后即可确认该输入属于集合，因此集合恰是单元素集合。",
+      "quantifiers": "第 5 行的 infinitely many 量化满足两个素性条件的不同自然数输入 p。Lean 在同一个集合上使用 Infinite。",
+      "scope_and_credit": "Paul Erdős 在印刷第 28 页第二段提出了加一主张。现行 E913 索引附注讨论的另一构造使用减一。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 和 1 由输入素性排除。最小素数 2 的函数值是合数 33，输入 3 通过两项素性条件。",
+      "clause": "en-assumptions",
+      "conclusion": "两个条件共同定义一个输入集合，冻结目标检验该集合的无穷性。这两项成员条件都参与该目标。",
+      "definitions": "positive primes 对应自然数素性谓词 p.Prime，因此无需再写独立的 p>0。输出表达式仍在自然数域内。",
+      "dependencies": "自然数运算中的乘法、乘幂、加法与 Nat.Prime 即足以表达这两项条件。该冻结定义不含外加的数论猜想。",
+      "hypotheses": "逐字片段 p.Prime ∧ (8 * p ^ 2 + 1).Prime 对应第 13 行的两个 must be prime 条件。",
+      "nonvacuity": "输入与函数值可同时为素数，因为 3 与 73 是具体实例。其他素数输入由模三同余排除。",
+      "quantifiers": "两项条件逐个施加到 Set ℕ 的候选成员 p。题面最终问的是符合整个合取条件的成员有无穷多个。",
+      "scope_and_credit": "英文假设逐项落实埃尔德什原句中的 primes p 和 is a prime，定位为 PDF 第 4 页印刷第 28 页第二段。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 p≥2 且 p≠3 时，8p²+1 被三整除且大于三。输入 2 也在此排除范围内。",
+      "clause": "zh-statement",
+      "conclusion": "中文的是非问与 Set.Infinite 一一对应。否定该命题即可完整回答无穷性提问，手算已将集合化简为 {3}。",
+      "definitions": "「八倍素数平方加一」在 Lean 中写作 8 * p ^ 2 + 1。KaTeX 输出保留数字 8、p 的上标 2、加号和数字 1。",
+      "dependencies": "本次读取 Mathlib 导入和第 4 行的集合表达式，用本批 KaTeX 0.19.1 渲染保存的中文题面。",
+      "hypotheses": "中文句中的首个「素数」约束 p，后面的「也是素数」约束 8p²+1，两项在第 4 行同时出现。",
+      "nonvacuity": "代入 p=3 得 73，平方根以内的四个素数均不整除 73。故成员条件有实例，无穷性主张为假。",
+      "quantifiers": "第 31 行的「无穷多个素数」对应合格 p 的集合无穷性，允许每个自然数输入在集合中至多出现一次。",
+      "scope_and_credit": "中文表述忠实翻译 Paul Erdős 在 1982 年印刷第 28 页的加一子问。指数两两不同是紧邻的主问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 0 和 1 经素性筛除。对 p=3 单独核验 73 的素性，其余素数输入的函数值是大于三的三的倍数。",
+      "clause": "zh-assumptions",
+      "conclusion": "成员条件与英文假设等价，并与第 4 行的合取逐项相符。对其取集合无穷性就得到原刊猜想的精确命题。",
+      "definitions": "p 的自然数素性自动包含正性。输出是自然数上的 8 * p ^ 2 + 1，公式中的平方仅作用于 p。",
+      "dependencies": "KaTeX 0.19.1 渲染中文假设中的两处 p 和一处 8p²+1。Lean 中的语义依赖自然数素性和自然数运算。",
+      "hypotheses": "冻结稿第 35 行明确写出两个均须为素数的对象。Lean 集合条件中的两个 Prime 谓词分别作用于这两个对象。",
+      "nonvacuity": "两项素性条件均在 p=3 时成立。唯有这个输入成立，因此集合非空且有限。",
+      "quantifiers": "「变量 p 取正素数」对集合中的每个候选 p 生效。「均须」要求同一输入及其函数值同时满足素性。",
+      "scope_and_credit": "本条给出原刊加一子问的输入域和两项素性条件。固定减一条件定理有其自己独立的无穷性前提。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ea2a193bc874db1f6c70dfdaabc97d2db210d3b5043812ca2a5fa245ab83fa26",
+  "repository": "lean4human/L4H-20261215-012829-2822-EightTimesPrimeSquaresPlusOneIsPrimeInfinitelyOften",
+  "reviewer_operation": "site-review-fZIgPzdQ0-Vz1m4QMujPC9ABuVcUBd37dbb_i7RHpbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "https://users.renyi.hu/~p_erdos/1982-08.pdf#page=4 的印刷第 28 页第二段把加一素数值的无穷性明确表述为猜想。该段借式（5）（6）说明它如何产生指数 3、2、1。题面和冻结 Lean 完整保留这个可独立判定的无穷性主张。若 p 是异于 3 的素数，则 p²≡1（模 3），故 8p²+1≡0（模 3）。对素数 p≥2，该值至少为 33，不能等于 3，因此是合数。p=3 时值为 73，逐试不超过 √73 的素数 2、3、5、7 均不能整除。所求集合恰为 {3}，无穷性为假。该唯一输入给出 72·73=2³·3²·73，指数为 3、2、1。 原刊提供提问和动机，本次同余推导回答其真假。",
+  "source_digest": "35778cd0d861ee19632c0eaec180f1e5647a63bff1f846e0a630ae9e2078920c",
+  "target_id": "proposition"
+}

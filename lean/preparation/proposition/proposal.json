@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Are there infinitely many primes $p$ for which $8p^2+1$ is prime?",
+      "id": "en-statement",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 + 1).Prime} : Set ℕ).Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable $p$ ranges over the positive primes. Both $p$ and $8p^2+1$ must be prime.",
+      "id": "en-assumptions",
+      "lean_fragment": "p.Prime ∧ (8 * p ^ 2 + 1).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否有无穷多个素数 $p$，使得 $8p^2+1$ 也是素数？",
+      "id": "zh-statement",
+      "lean_fragment": "({p : ℕ | p.Prime ∧ (8 * p ^ 2 + 1).Prime} : Set ℕ).Infinite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "变量 $p$ 取正素数，且 $p$ 与 $8p^2+1$ 均须为素数。",
+      "id": "zh-assumptions",
+      "lean_fragment": "p.Prime ∧ (8 * p ^ 2 + 1).Prime",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4a5447269dc3dc95acbdad6c7c2450d13fee5501",
+  "reading": {
+    "en": {
+      "contribution": "The formal target gives the printed claim as infinitude of a set of natural numbers defined by two primality tests. The congruence check identifies three as its only eligible input.",
+      "credit": "Paul Erdős stated the plus-one conjecture in Miscellaneous Problems in Number Theory (1982), printed page 28. The current Erdős Problems index presents the minus-one family in its note on problem 913.",
+      "motivation": "The factorisation of two consecutive integers led Erdős to ask whether prime values of eight times a prime square plus one occur at infinitely many prime inputs.",
+      "statement": "Are there infinitely many primes $p$ for which $8p^2+1$ is prime?",
+      "title": "Erdős’s conjecture on prime values of eight times a prime square plus one"
+    },
+    "zh": {
+      "contribution": "形式化目标用两个素性条件定义自然数集合，并陈述该集合无穷。同余论证确定唯一合格的输入为三。",
+      "credit": "保罗·埃尔德什在 1982 年《数论杂题》印刷第 28 页提出加一猜想。现行 Erdős Problems 索引在第 913 题的附注中给出减一的构造。",
+      "motivation": "埃尔德什在讨论两个相邻整数乘积的素因子指数时，猜想八倍素数平方加一仍为素数的情形会在无穷多个素数输入上出现。",
+      "statement": "是否有无穷多个素数 $p$，使得 $8p^2+1$ 也是素数？",
+      "title": "埃尔德什关于八倍素数平方加一仍为素数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-012829-2822-EightTimesPrimeSquaresPlusOneIsPrimeInfinitelyOften",
+  "review_scope": {
+    "boundary_cases": "p=2 时 8p²+1=33。p=3 时结果为 73。其余素数平方模 3 余 1，所得值是大于 3 的三的倍数。",
+    "correspondence": {
+      "conclusion": "Set.Infinite 要求满足两项素性条件的 p 有无穷多个。对同一集合证明或否证其无穷性即可完整回答原问。",
+      "correspondence": "冻结稿第 5、13、31、35 行的题面和假设分别对应 Target.lean 第 4 行的集合定义和无穷性。中英文均保留加号、平方和两处素性条件。",
+      "definitions": "p 属于自然数，p.Prime 对应正素数。Lean 的 8 * p ^ 2 + 1 先取平方、再乘八、最后加一。",
+      "hypotheses": "集合成员必须同时满足 p.Prime 与 (8 * p ^ 2 + 1).Prime。原句在参数 p 上没有额外条件。",
+      "reviewer": "site-review-fZIgPzdQ0-Vz1m4QMujPC9ABuVcUBd37dbb_i7RHpbk",
+      "scope": "原刊加一问与 E913 主问及现行索引附注的减一问各有自己的命题。固定上游条件证明从减一的无穷性推出主问。",
+      "source_statement": "Er82c 印刷第 28 页第二段（PDF 第 4 页）印有 “No doubt there are infinitely many primes p for which 8p²+1 is a prime”。本题固定这一从句的无穷性主张。"
+    },
+    "dependencies": "冻结文件第 1 行导入 Mathlib，文本使用自然数素性、自然数运算及集合无穷性。本次为文本、算术与公式渲染核对，Lean elaboration、内核验收与题仓 CI 须另据正式回执确认。",
+    "domains": "自然数域含 0 和 1，Nat.Prime 会排除两者。正性由素性蕴含，所有正素数均在定义域中。",
+    "nonvacuity": "集合恰含 p=3。73 不被 2、3、5、7 整除，这些是平方根以内的全部素数。单元素集合有限。",
+    "preparer": "site-publication-4a5447269dc3dc95acbdad6c7c2450d13fee5501",
+    "reviewer": "site-review-fZIgPzdQ0-Vz1m4QMujPC9ABuVcUBd37dbb_i7RHpbk",
+    "source_sha256": "35778cd0d861ee19632c0eaec180f1e5647a63bff1f846e0a630ae9e2078920c",
+    "target_digest": "2a801f7f50d61670852e3e3f792ad9d4deb1535717229f3775bc382eb94fb2e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 28, second paragraph, the sentence beginning “No doubt there are infinitely many primes”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the plus-one conjecture in the printed text. Reduction modulo three gives the unique prime input three, as checked in the accompanying evidence.",
+    "revision": "4a5447269dc3dc95acbdad6c7c2450d13fee5501",
+    "sha256": "35778cd0d861ee19632c0eaec180f1e5647a63bff1f846e0a630ae9e2078920c"
+  },
+  "source_digest": "35778cd0d861ee19632c0eaec180f1e5647a63bff1f846e0a630ae9e2078920c",
+  "sources": {
+    "README.md": {
+      "sha256": "35778cd0d861ee19632c0eaec180f1e5647a63bff1f846e0a630ae9e2078920c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n({p : ℕ | p.Prime ∧ (8 * p ^ 2 + 1).Prime} : Set ℕ).Infinite\n)\n",
+    "state": "preparing",
+    "target_digest": "2a801f7f50d61670852e3e3f792ad9d4deb1535717229f3775bc382eb94fb2e0"
+  },
+  "target_id": "proposition"
+}
